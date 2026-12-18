@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "825469892788-4i0l20ep38ptjikuhlmhbstv8butf4vf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.dompet_ku",
+            "certificate_hash": "fa336747093ec531ccac89e84472b48b90838c19"
+          }
+        },
+        {
           "client_id": "825469892788-kvo4t4jv0q1g3n3ivk9l4i4j855osbt1.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

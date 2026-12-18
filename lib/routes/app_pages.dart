@@ -17,7 +17,7 @@ import '../views/transaction_form_view.dart';
 class AppPages {
  static final pages = [
   GetPage(name: AppRoutes.splash, page: () => const SplashView(), binding: AuthBinding()),
-  GetPage(name: AppRoutes.login, page: () => LoginView()),
+  GetPage(name: AppRoutes.login, page: () => const LoginView()),
   GetPage(name: AppRoutes.register, page: () => RegisterView()),
   GetPage(name: AppRoutes.home, page: () => const HomeView(), binding: HomeBinding()),
   GetPage(name: AppRoutes.transactionForm, page: () => const TransactionFormView()),

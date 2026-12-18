@@ -1,123 +1,76 @@
+import 'package:firebase_ui_auth/firebase_ui_auth.dart';
+import 'package:firebase_ui_oauth_google/firebase_ui_oauth_google.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../controllers/auth_controller.dart';
 import '../routes/app_routes.dart';
+import '../utils/app_theme.dart';
 
-class LoginView extends GetView<AuthController> {
-  LoginView({super.key});
+class LoginView extends StatelessWidget {
+  const LoginView({super.key});
 
-  final _formKey = GlobalKey<FormState>();
-  final _emailC = TextEditingController();
-  final _passC = TextEditingController();
+  static const String _webClientId =
+      '825469892788-ge8kmrdmmobsoc6mueq6qt3fe8mb9m9o.apps.googleusercontent.com';
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Text(
-                    'Homely',
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Catat keuangan rumah tangga dengan mudah',
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 32),
-                  TextFormField(
-                    controller: _emailC,
-                    keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(
-                      labelText: 'Email (Gmail)',
-                      hintText: 'contoh@gmail.com',
-                      prefixIcon: Icon(Icons.email_outlined),
-                      border: OutlineInputBorder(),
-                    ),
-                    validator: (v) {
-                      final email = v?.trim() ?? '';
-                      if (email.isEmpty ||
-                          !email.contains('@') ||
-                          !email.contains('.')) {
-                        return 'Masukkan alamat email yang valid';
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _passC,
-                    obscureText: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Kata Sandi',
-                      prefixIcon: Icon(Icons.lock_outline),
-                      border: OutlineInputBorder(),
-                    ),
-                    validator: (v) =>
-                        (v == null || v.length < 6) ? 'Minimal 6 karakter' : null,
-                  ),
-                  const SizedBox(height: 24),
-                  Obx(() => ElevatedButton(
-                        onPressed: controller.isLoading.value
-                            ? null
-                            : () {
-                                if (_formKey.currentState!.validate()) {
-                                  controller.login(_emailC.text, _passC.text);
-                                }
-                              },
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                        ),
-                        child: controller.isLoading.value
-                            ? const SizedBox(
-                                height: 20,
-                                width: 20,
-                                child: CircularProgressIndicator(strokeWidth: 2),
-                              )
-                            : const Text('Masuk'),
-                      )),
-                  const SizedBox(height: 16),
-                  const Row(
-                    children: [
-                      Expanded(child: Divider()),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 12),
-                        child: Text('atau', style: TextStyle(color: Colors.grey)),
-                      ),
-                      Expanded(child: Divider()),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Obx(() => OutlinedButton.icon(
-                        onPressed: controller.isLoading.value
-                            ? null
-                            : controller.loginWithGoogle,
-                        icon: const Icon(Icons.g_mobiledata, size: 28),
-                        label: const Text('Masuk dengan Akun Google'),
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                        ),
-                      )),
-                  const SizedBox(height: 12),
-                  TextButton(
-                    onPressed: () => Get.toNamed(AppRoutes.register),
-                    child: const Text('Belum punya akun? Daftar di sini'),
-                  ),
-                ],
-              ),
-            ),
-          ),
+    return SignInScreen(
+      providers: [
+        EmailAuthProvider(),
+        GoogleProvider(
+          clientId: _webClientId,
+          serverClientId: _webClientId,
         ),
-      ),
+      ],
+      actions: [
+        AuthStateChangeAction<SignedIn>((context, state) {
+          Get.offAllNamed(AppRoutes.home);
+        }),
+        AuthStateChangeAction<UserCreated>((context, state) {
+          Get.offAllNamed(AppRoutes.home);
+        }),
+      ],
+      headerBuilder: (context, constraints, shrinkOffset) {
+        return Padding(
+          padding: const EdgeInsets.only(top: 24, bottom: 8),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const [
+              Icon(
+                Icons.account_balance_wallet,
+                size: 64,
+                color: AppTheme.primary,
+              ),
+              SizedBox(height: 8),
+              Text(
+                'Homely',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.primary,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+      subtitleBuilder: (context, action) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          child: action == AuthAction.signIn
+              ? const Text('Selamat datang di Homely, silakan masuk!')
+              : const Text('Buat akun Homely untuk mulai mencatat keuangan.'),
+        );
+      },
+      footerBuilder: (context, action) {
+        return const Padding(
+          padding: EdgeInsets.only(top: 16),
+          child: Text(
+            'Catat keuangan rumah tangga lebih mudah bersama Homely.',
+            style: TextStyle(color: Colors.grey),
+            textAlign: TextAlign.center,
+          ),
+        );
+      },
     );
   }
 }
