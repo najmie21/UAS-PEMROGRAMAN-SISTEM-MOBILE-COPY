@@ -6,6 +6,7 @@ import 'firebase_options.dart';
 import 'routes/app_pages.dart';
 import 'routes/app_routes.dart';
 import 'services/notification_service.dart';
+import 'utils/app_theme.dart'; // opsional, jika ingin pakai tema DompetBunda
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,8 +14,8 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   await initializeDateFormatting('id_ID', null); // Format tanggal Indonesia
+  await NotificationService.init(); // <-- Pindahkan ke sini
   runApp(const DompetBundaApp());
-  await NotificationService.init();
 }
 
 class DompetBundaApp extends StatelessWidget {
@@ -25,6 +26,7 @@ class DompetBundaApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'DompetBunda',
       debugShowCheckedModeBanner: false,
+      theme: AppTheme.lightTheme, // opsional
       initialRoute: AppRoutes.splash,
       getPages: AppPages.pages,
     );
