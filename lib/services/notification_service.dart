@@ -6,6 +6,8 @@ class NotificationService {
   static final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
 
+  static const int _reminderId = 1;
+
   static Future<void> init() async {
     tz.initializeTimeZones();
     tz.setLocalLocation(tz.getLocation('Asia/Jakarta'));
@@ -18,6 +20,20 @@ class NotificationService {
         .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>()
         ?.requestNotificationsPermission();
+  }
+
+  static Future<void> requestExactAlarmPermissionIfNeeded() async {
+    final androidImpl = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    final canExact = await androidImpl?.canScheduleExactNotifications() ?? false;
+    if (!canExact) {
+      await androidImpl?.requestExactAlarmsPermission();
+    }
+  }
+
+  static Future<bool> hasPendingReminder() async {
+    final pending = await _plugin.pendingNotificationRequests();
+    return pending.any((req) => req.id == _reminderId);
   }
 
   static Future<void> scheduleDailyReminder(int hour, int minute) async {
@@ -34,9 +50,13 @@ class NotificationService {
       scheduled = scheduled.add(const Duration(days: 1));
     }
 
+    final androidImpl = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    final canExact = await androidImpl?.canScheduleExactNotifications() ?? false;
+
     await _plugin.zonedSchedule(
-      id: 1,
-      title: 'Waktunya Catat Belanjaan, Bunda!',
+      id: _reminderId,
+      title: 'Waktunya Catat Keuangan Homely!',
       body:
           'Yuk catat pemasukan & pengeluaran hari ini agar keuangan rumah tangga tetap rapi.',
       scheduledDate: scheduled,
@@ -48,12 +68,14 @@ class NotificationService {
           priority: Priority.high,
         ),
       ),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: canExact
+          ? AndroidScheduleMode.exactAllowWhileIdle
+          : AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,
     );
   }
 
   static Future<void> cancelReminder() async {
-    await _plugin.cancel(id: 1);
+    await _plugin.cancel(id: _reminderId);
   }
 }

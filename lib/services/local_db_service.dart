@@ -8,7 +8,7 @@ class LocalDbService {
   Future<Database> get database async {
     if (_db != null) return _db!;
     final dbPath = await getDatabasesPath();
-    final path = join(dbPath, 'dompet_bunda.db');
+    final path = join(dbPath, 'homely.db');
     _db = await openDatabase(
       path,
       version: 1,
