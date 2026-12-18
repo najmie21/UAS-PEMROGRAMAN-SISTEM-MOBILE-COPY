@@ -34,7 +34,7 @@ class _SplashViewState extends State<SplashView> {
             ),
             SizedBox(height: 16),
             Text(
-              'DompetBunda',
+              'Homely',
               style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,

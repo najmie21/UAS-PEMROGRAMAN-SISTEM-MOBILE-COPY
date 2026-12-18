@@ -9,23 +9,33 @@ class SettingsView extends GetView<SettingsController> {
   @override
   Widget build(BuildContext context) {
     final authC = Get.find<AuthController>();
+    final user = authC.currentUser;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Pengaturan & Profil')),
+      appBar: AppBar(title: const Text('Profil & Pengaturan')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           ListTile(
-            leading: const CircleAvatar(child: Icon(Icons.person)),
-            title: Text(authC.currentUser?.displayName ?? 'Bunda'),
-            subtitle: Text(authC.currentUser?.email ?? '-'),
+            leading: CircleAvatar(
+              backgroundImage:
+                  user?.photoURL != null ? NetworkImage(user!.photoURL!) : null,
+              child: user?.photoURL == null ? const Icon(Icons.person) : null,
+            ),
+            title: Text(user?.displayName?.isNotEmpty == true
+                ? user!.displayName!
+                : 'Pengguna Homely'),
+            subtitle: Text(user?.email ?? '-'),
           ),
           const Divider(),
           Obx(() => SwitchListTile(
-            title: const Text('Pengingat Catat Harian'),
-            subtitle: Text('Setiap pukul ${controller.reminderTime.value.format(context)}'),
-            value: controller.isReminderActive.value,
-            onChanged: controller.toggleReminder,
-          )),
+                title: const Text('Pengingat Catat Harian'),
+                subtitle: Text(
+                  'Setiap pukul ${controller.reminderTime.value.format(context)}',
+                ),
+                value: controller.isReminderActive.value,
+                onChanged: controller.toggleReminder,
+              )),
           ListTile(
             leading: const Icon(Icons.access_time),
             title: const Text('Ubah Jam Pengingat'),
@@ -40,7 +50,8 @@ class SettingsView extends GetView<SettingsController> {
           const Divider(),
           ListTile(
             leading: const Icon(Icons.logout, color: Colors.red),
-            title: const Text('Keluar Akun', style: TextStyle(color: Colors.red)),
+            title:
+                const Text('Keluar Akun', style: TextStyle(color: Colors.red)),
             onTap: () => authC.logout(),
           ),
         ],

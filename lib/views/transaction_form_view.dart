@@ -28,7 +28,6 @@ class _TransactionFormViewState extends State<TransactionFormView> {
   @override
   void initState() {
     super.initState();
-    // Jika dibuka dari item yang diklik, isi form dengan data lama (Mode Edit)
     if (Get.arguments is TransactionModel) {
       _editingTx = Get.arguments as TransactionModel;
       _titleC.text = _editingTx!.title;
@@ -69,7 +68,9 @@ class _TransactionFormViewState extends State<TransactionFormView> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(_editingTx == null ? 'Catat Transaksi' : 'Edit Transaksi')),
+      appBar: AppBar(
+        title: Text(_editingTx == null ? 'Catat Transaksi' : 'Edit Transaksi'),
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -77,8 +78,16 @@ class _TransactionFormViewState extends State<TransactionFormView> {
           children: [
             SegmentedButton<String>(
               segments: const [
-                ButtonSegment(value: 'expense', label: Text('Pengeluaran'), icon: Icon(Icons.shopping_cart)),
-                ButtonSegment(value: 'income', label: Text('Pemasukan'), icon: Icon(Icons.wallet)),
+                ButtonSegment(
+                  value: 'expense',
+                  label: Text('Pengeluaran'),
+                  icon: Icon(Icons.shopping_cart),
+                ),
+                ButtonSegment(
+                  value: 'income',
+                  label: Text('Pemasukan'),
+                  icon: Icon(Icons.wallet),
+                ),
               ],
               selected: {_type},
               onSelectionChanged: (val) => setState(() {
@@ -96,7 +105,8 @@ class _TransactionFormViewState extends State<TransactionFormView> {
                 labelText: 'Nama Transaksi (misal: Belanja Sayur)',
                 border: OutlineInputBorder(),
               ),
-              validator: (v) => (v == null || v.trim().length < 3) ? 'Minimal 3 karakter' : null,
+              validator: (v) =>
+                  (v == null || v.trim().length < 3) ? 'Minimal 3 karakter' : null,
             ),
             const SizedBox(height: 16),
             TextFormField(
@@ -109,15 +119,37 @@ class _TransactionFormViewState extends State<TransactionFormView> {
               ),
               validator: (v) {
                 final numVal = double.tryParse(v ?? '');
-                if (numVal == null || numVal <= 0) return 'Masukkan nominal lebih dari 0';
+                if (numVal == null || numVal <= 0) {
+                  return 'Masukkan nominal lebih dari 0';
+                }
                 return null;
               },
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
               value: _category,
-              decoration: const InputDecoration(labelText: 'Kategori', border: OutlineInputBorder()),
-              items: categories.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
+              decoration: const InputDecoration(
+                labelText: 'Kategori',
+                border: OutlineInputBorder(),
+              ),
+              items: categories
+                  .map(
+                    (c) => DropdownMenuItem(
+                      value: c,
+                      child: Row(
+                        children: [
+                          Icon(
+                            AppFormatters.categoryIcon(c),
+                            size: 20,
+                            color: AppFormatters.categoryColor(c),
+                          ),
+                          const SizedBox(width: 10),
+                          Text(c),
+                        ],
+                      ),
+                    ),
+                  )
+                  .toList(),
               onChanged: (v) => setState(() => _category = v!),
             ),
             const SizedBox(height: 16),
@@ -149,8 +181,11 @@ class _TransactionFormViewState extends State<TransactionFormView> {
             ElevatedButton.icon(
               onPressed: _submit,
               icon: const Icon(Icons.save),
-              label: Text(_editingTx == null ? 'Simpan Catatan' : 'Perbarui Catatan'),
-              style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
+              label:
+                  Text(_editingTx == null ? 'Simpan Catatan' : 'Perbarui Catatan'),
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+              ),
             ),
           ],
         ),

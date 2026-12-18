@@ -18,15 +18,17 @@ class TransactionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isIncome = tx.type == 'income';
+    final catColor = AppFormatters.categoryColor(tx.category);
+
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(
         onTap: onTap,
         leading: CircleAvatar(
-          backgroundColor: (isIncome ? AppTheme.income : AppTheme.expense).withOpacity(0.12),
+          backgroundColor: catColor.withValues(alpha: 0.15),
           child: Icon(
-            isIncome ? Icons.arrow_downward : Icons.shopping_basket,
-            color: isIncome ? AppTheme.income : AppTheme.expense,
+            AppFormatters.categoryIcon(tx.category),
+            color: catColor,
           ),
         ),
         title: Text(tx.title, style: const TextStyle(fontWeight: FontWeight.w600)),

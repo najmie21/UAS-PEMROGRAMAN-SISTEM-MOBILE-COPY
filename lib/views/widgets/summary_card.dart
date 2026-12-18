@@ -24,7 +24,7 @@ class SummaryCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Sisa Saldo Bunda', style: TextStyle(color: Colors.white70)),
+            const Text('Sisa Saldo Homely', style: TextStyle(color: Colors.white70)),
             const SizedBox(height: 6),
             Text(
               AppFormatters.rupiah(balance),

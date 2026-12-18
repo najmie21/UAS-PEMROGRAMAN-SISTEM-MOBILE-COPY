@@ -8,10 +8,6 @@ import 'widgets/state_widgets.dart';
 class ReportView extends GetView<ReportController> {
   const ReportView({super.key});
 
-  static const _colors = [
-    Colors.teal, Colors.orange, Colors.pink, Colors.blue, Colors.purple, Colors.amber
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,58 +22,142 @@ class ReportView extends GetView<ReportController> {
         ],
       ),
       body: Obx(() {
-        final data = controller.expenseByCategory;
-        final entries = data.entries.toList();
+        final expenseEntries = controller.expenseByCategory.entries.toList();
+        final incomeEntries = controller.incomeByCategory.entries.toList();
 
-        return Column(
+        return ListView(
+          padding: const EdgeInsets.all(16),
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                IconButton(onPressed: () => controller.changeMonth(-1), icon: const Icon(Icons.chevron_left)),
-                Text(controller.monthLabel, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                IconButton(onPressed: () => controller.changeMonth(1), icon: const Icon(Icons.chevron_right)),
+                IconButton(
+                  onPressed: () => controller.changeMonth(-1),
+                  icon: const Icon(Icons.chevron_left),
+                ),
+                Text(
+                  controller.monthLabel,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => controller.changeMonth(1),
+                  icon: const Icon(Icons.chevron_right),
+                ),
               ],
             ),
-            if (entries.isEmpty)
-              const Expanded(child: EmptyStateWidget(message: 'Belum ada pengeluaran di bulan ini.'))
-            else ...[
-              SizedBox(
-                height: 220,
-                child: PieChart(
-                  PieChartData(
-                    sectionsSpace: 2,
-                    centerSpaceRadius: 40,
-                    sections: List.generate(entries.length, (i) {
-                      return PieChartSectionData(
-                        value: entries[i].value,
-                        title: entries[i].key.split(' ').first,
-                        color: _colors[i % _colors.length],
-                        radius: 65,
-                        titleStyle: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
-                      );
-                    }),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: ListView.builder(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: entries.length,
-                  itemBuilder: (_, i) => ListTile(
-                    leading: CircleAvatar(backgroundColor: _colors[i % _colors.length], radius: 8),
-                    title: Text(entries[i].key),
-                    trailing: Text(
-                      AppFormatters.rupiah(entries[i].value),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            const SizedBox(height: 8),
+            _buildPieSection(
+              title: 'Pengeluaran per Kategori',
+              emptyMessage: 'Belum ada pengeluaran di bulan ini.',
+              entries: expenseEntries,
+            ),
+            const SizedBox(height: 16),
+            _buildPieSection(
+              title: 'Pemasukan per Kategori',
+              emptyMessage: 'Belum ada pemasukan di bulan ini.',
+              entries: incomeEntries,
+            ),
           ],
         );
       }),
+    );
+  }
+
+  Widget _buildPieSection({
+    required String title,
+    required String emptyMessage,
+    required List<MapEntry<String, double>> entries,
+  }) {
+    final total = entries.fold<double>(0, (sum, e) => sum + e.value);
+
+    return Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                if (total > 0)
+                  Text(
+                    AppFormatters.rupiah(total),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (entries.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: EmptyStateWidget(message: emptyMessage),
+              )
+            else ...[
+              SizedBox(
+                height: 200,
+                child: PieChart(
+                  PieChartData(
+                    sectionsSpace: 2,
+                    centerSpaceRadius: 36,
+                    sections: entries.map((entry) {
+                      final percent = total > 0
+                          ? (entry.value / total * 100).toStringAsFixed(0)
+                          : '0';
+                      return PieChartSectionData(
+                        value: entry.value,
+                        title: '$percent%',
+                        color: AppFormatters.categoryColor(entry.key),
+                        radius: 60,
+                        titleStyle: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              ...entries.map((entry) {
+                final color = AppFormatters.categoryColor(entry.key);
+                return ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  leading: CircleAvatar(
+                    radius: 16,
+                    backgroundColor: color.withValues(alpha: 0.15),
+                    child: Icon(
+                      AppFormatters.categoryIcon(entry.key),
+                      size: 18,
+                      color: color,
+                    ),
+                  ),
+                  title: Text(entry.key),
+                  trailing: Text(
+                    AppFormatters.rupiah(entry.value),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                );
+              }),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }
