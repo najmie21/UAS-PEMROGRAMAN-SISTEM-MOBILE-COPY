@@ -27,7 +27,7 @@ class CsvService {
     await SharePlus.instance.share(
     ShareParams(
     files: [XFile(file.path)],
-    text: 'Laporan Keuangan Homely ($monthLabel)',
+    text: 'Laporan Keuangan Homly ($monthLabel)',
   ),
 );
   }
