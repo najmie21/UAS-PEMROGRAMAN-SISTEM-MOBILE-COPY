@@ -1,12 +1,15 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../services/notification_service.dart';
 
 class SettingsController extends GetxController {
-  static const _keyActive = 'reminder_active';
-  static const _keyHour = 'reminder_hour';
-  static const _keyMinute = 'reminder_minute';
+  String get _uid => FirebaseAuth.instance.currentUser?.uid ?? 'guest';
+
+  String get _keyActive => 'reminder_active_$_uid';
+  String get _keyHour => 'reminder_hour_$_uid';
+  String get _keyMinute => 'reminder_minute_$_uid';
 
   var isReminderActive = false.obs;
   var reminderTime = const TimeOfDay(hour: 20, minute: 0).obs;
@@ -30,9 +33,13 @@ class SettingsController extends GetxController {
     final minute = prefs.getInt(_keyMinute) ?? 0;
     reminderTime.value = TimeOfDay(hour: hour, minute: minute);
 
-    // Pastikan jadwal alarm tetap terdaftar jika toggle sebelumnya aktif
-    if (isReminderActive.value && !(await NotificationService.hasPendingReminder())) {
-      await NotificationService.scheduleDailyReminder(hour, minute);
+    // Sinkronkan alarm sistem dengan pengaturan milik akun ini
+    if (isReminderActive.value) {
+      if (!(await NotificationService.hasPendingReminder())) {
+        await NotificationService.scheduleDailyReminder(hour, minute);
+      }
+    } else {
+      await NotificationService.cancelReminder();
     }
   }
 

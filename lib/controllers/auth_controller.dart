@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../routes/app_routes.dart';
 import '../services/auth_service.dart';
+import '../services/notification_service.dart';
 
 class AuthController extends GetxController {
   final AuthService _authService = AuthService();
@@ -64,6 +65,7 @@ class AuthController extends GetxController {
   }
 
   Future<void> logout() async {
+    await NotificationService.cancelReminder();
     await _authService.logout();
     Get.offAllNamed(AppRoutes.login);
   }
