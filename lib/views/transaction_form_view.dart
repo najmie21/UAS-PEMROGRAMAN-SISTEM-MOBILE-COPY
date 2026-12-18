@@ -1,0 +1,160 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../controllers/transaction_controller.dart';
+import '../models/transaction_model.dart';
+import '../utils/formatters.dart';
+
+class TransactionFormView extends StatefulWidget {
+  const TransactionFormView({super.key});
+
+  @override
+  State<TransactionFormView> createState() => _TransactionFormViewState();
+}
+
+class _TransactionFormViewState extends State<TransactionFormView> {
+  final _formKey = GlobalKey<FormState>();
+  final _txController = Get.find<TransactionController>();
+
+  final _titleC = TextEditingController();
+  final _amountC = TextEditingController();
+  final _noteC = TextEditingController();
+
+  TransactionModel? _editingTx;
+  String _type = 'expense';
+  String _category = AppFormatters.expenseCategories.first;
+  DateTime _selectedDate = DateTime.now();
+
+  @override
+  void initState() {
+    super.initState();
+    // Jika dibuka dari item yang diklik, isi form dengan data lama (Mode Edit)
+    if (Get.arguments is TransactionModel) {
+      _editingTx = Get.arguments as TransactionModel;
+      _titleC.text = _editingTx!.title;
+      _amountC.text = _editingTx!.amount.toInt().toString();
+      _noteC.text = _editingTx!.note;
+      _type = _editingTx!.type;
+      _category = _editingTx!.category;
+      _selectedDate = _editingTx!.date;
+    }
+  }
+
+  void _submit() {
+    if (!_formKey.currentState!.validate()) return;
+
+    final uid = FirebaseAuth.instance.currentUser?.uid ?? '';
+    final tx = TransactionModel(
+      id: _editingTx?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
+      userId: uid,
+      title: _titleC.text.trim(),
+      amount: double.parse(_amountC.text.trim()),
+      type: _type,
+      category: _category,
+      date: _selectedDate,
+      note: _noteC.text.trim(),
+    );
+
+    _txController.saveTransaction(tx);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final categories = _type == 'expense'
+        ? AppFormatters.expenseCategories
+        : AppFormatters.incomeCategories;
+
+    if (!categories.contains(_category)) {
+      _category = categories.first;
+    }
+
+    return Scaffold(
+      appBar: AppBar(title: Text(_editingTx == null ? 'Catat Transaksi' : 'Edit Transaksi')),
+      body: Form(
+        key: _formKey,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            SegmentedButton<String>(
+              segments: const [
+                ButtonSegment(value: 'expense', label: Text('Pengeluaran'), icon: Icon(Icons.shopping_cart)),
+                ButtonSegment(value: 'income', label: Text('Pemasukan'), icon: Icon(Icons.wallet)),
+              ],
+              selected: {_type},
+              onSelectionChanged: (val) => setState(() {
+                _type = val.first;
+                _category = (_type == 'expense'
+                        ? AppFormatters.expenseCategories
+                        : AppFormatters.incomeCategories)
+                    .first;
+              }),
+            ),
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: _titleC,
+              decoration: const InputDecoration(
+                labelText: 'Nama Transaksi (misal: Belanja Sayur)',
+                border: OutlineInputBorder(),
+              ),
+              validator: (v) => (v == null || v.trim().length < 3) ? 'Minimal 3 karakter' : null,
+            ),
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: _amountC,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: 'Nominal (Rp)',
+                prefixText: 'Rp ',
+                border: OutlineInputBorder(),
+              ),
+              validator: (v) {
+                final numVal = double.tryParse(v ?? '');
+                if (numVal == null || numVal <= 0) return 'Masukkan nominal lebih dari 0';
+                return null;
+              },
+            ),
+            const SizedBox(height: 16),
+            DropdownButtonFormField<String>(
+              value: _category,
+              decoration: const InputDecoration(labelText: 'Kategori', border: OutlineInputBorder()),
+              items: categories.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
+              onChanged: (v) => setState(() => _category = v!),
+            ),
+            const SizedBox(height: 16),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Tanggal Transaksi'),
+              subtitle: Text(AppFormatters.tanggal(_selectedDate)),
+              trailing: const Icon(Icons.calendar_today),
+              onTap: () async {
+                final picked = await showDatePicker(
+                  context: context,
+                  initialDate: _selectedDate,
+                  firstDate: DateTime(2023),
+                  lastDate: DateTime(2030),
+                );
+                if (picked != null) setState(() => _selectedDate = picked);
+              },
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _noteC,
+              maxLines: 2,
+              decoration: const InputDecoration(
+                labelText: 'Catatan Tambahan (Opsional)',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 24),
+            ElevatedButton.icon(
+              onPressed: _submit,
+              icon: const Icon(Icons.save),
+              label: Text(_editingTx == null ? 'Simpan Catatan' : 'Perbarui Catatan'),
+              style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
