@@ -56,7 +56,7 @@ class NotificationService {
 
     await _plugin.zonedSchedule(
       id: _reminderId,
-      title: 'Waktunya Catat Belanjaan, Bunda!',
+      title: 'Waktunya Catat Keuangan Homely!',
       body:
           'Yuk catat pemasukan & pengeluaran hari ini agar keuangan rumah tangga tetap rapi.',
       scheduledDate: scheduled,

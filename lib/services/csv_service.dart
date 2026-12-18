@@ -21,13 +21,13 @@ class CsvService {
 
     final csvData = const ListToCsvConverter().convert(rows);
     final dir = await getTemporaryDirectory();
-    final file = File('${dir.path}/Laporan_DompetBunda_$monthLabel.csv');
+    final file = File('${dir.path}/Laporan_Homely_$monthLabel.csv');;
     await file.writeAsString(csvData);
 
     await SharePlus.instance.share(
     ShareParams(
     files: [XFile(file.path)],
-    text: 'Laporan Keuangan DompetBunda ($monthLabel)',
+    text: 'Laporan Keuangan Homely ($monthLabel)',
   ),
 );
   }
