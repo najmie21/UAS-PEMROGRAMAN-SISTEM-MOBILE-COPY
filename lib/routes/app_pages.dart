@@ -1,7 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../bindings/auth_binding.dart';
-import '../controllers/auth_controller.dart';
 import '../views/login_view.dart';
 import '../views/register_view.dart';
 import '../views/splash_view.dart';
