@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../utils/app_theme.dart';
 import '../../utils/formatters.dart';
+import 'custom_text.dart';
 
 class SummaryCard extends StatelessWidget {
   final double balance;
@@ -24,11 +25,16 @@ class SummaryCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Sisa Saldo Homely', style: TextStyle(color: Colors.white70)),
+            const CustomText(
+              'Sisa Saldo Homely',
+              color: Colors.white70,
+            ),
             const SizedBox(height: 6),
-            Text(
+            CustomText(
               AppFormatters.rupiah(balance),
-              style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.bold),
+              color: Colors.white,
+              fontSize: 26,
+              fontWeight: FontWeight.bold,
             ),
             const SizedBox(height: 16),
             Row(
@@ -52,8 +58,16 @@ class SummaryCard extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: const TextStyle(color: Colors.white70, fontSize: 12)),
-            Text(AppFormatters.rupiah(value), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+            CustomText(
+              label,
+              color: Colors.white70,
+              fontSize: 12,
+            ),
+            CustomText(
+              AppFormatters.rupiah(value),
+              color: Colors.white,
+              fontWeight: FontWeight.w600,
+            ),
           ],
         ),
       ],

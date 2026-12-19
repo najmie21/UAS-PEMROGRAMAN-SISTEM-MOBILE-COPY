@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/auth_controller.dart';
+import 'widgets/custom_text.dart';
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
@@ -33,18 +34,16 @@ class _SplashViewState extends State<SplashView> {
               color: Colors.white,
             ),
             SizedBox(height: 16),
-            Text(
+            CustomText(
               'Homely',
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-              ),
+              fontSize: 28,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
             ),
             SizedBox(height: 8),
-            Text(
+            CustomText(
               'Atur keuangan rumah tangga lebih mudah',
-              style: TextStyle(color: Colors.white70),
+              color: Colors.white70,
             ),
             SizedBox(height: 32),
             CircularProgressIndicator(color: Colors.white),

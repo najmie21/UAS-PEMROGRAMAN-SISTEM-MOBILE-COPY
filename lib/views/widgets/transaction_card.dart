@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../models/transaction_model.dart';
 import '../../utils/app_theme.dart';
 import '../../utils/formatters.dart';
+import 'custom_text.dart';
 
 class TransactionCard extends StatelessWidget {
   final TransactionModel tx;
@@ -31,17 +32,18 @@ class TransactionCard extends StatelessWidget {
             color: catColor,
           ),
         ),
-        title: Text(tx.title, style: const TextStyle(fontWeight: FontWeight.w600)),
-        subtitle: Text('${tx.category} • ${AppFormatters.tanggal(tx.date)}'),
+        title: CustomText(
+          tx.title,
+          fontWeight: FontWeight.w600,
+        ),
+        subtitle: CustomText('${tx.category} • ${AppFormatters.tanggal(tx.date)}'),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
+            CustomText(
               '${isIncome ? '+' : '-'} ${AppFormatters.rupiah(tx.amount)}',
-              style: TextStyle(
-                color: isIncome ? AppTheme.income : AppTheme.expense,
-                fontWeight: FontWeight.bold,
-              ),
+              color: isIncome ? AppTheme.income : AppTheme.expense,
+              fontWeight: FontWeight.bold,
             ),
             IconButton(
               icon: const Icon(Icons.delete_outline, size: 20, color: Colors.grey),

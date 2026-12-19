@@ -2,6 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import '../../utils/app_theme.dart';
 import '../../utils/formatters.dart';
+import 'custom_text.dart';
 
 class IncomeExpenseBarChart extends StatelessWidget {
   final double income;
@@ -25,9 +26,10 @@ class IncomeExpenseBarChart extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            const CustomText(
               'Grafik Pemasukan & Pengeluaran',
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
             ),
             const SizedBox(height: 16),
             SizedBox(
@@ -73,12 +75,10 @@ class IncomeExpenseBarChart extends StatelessWidget {
                           if (value == maxY) return const SizedBox.shrink();
                           return SideTitleWidget(
                             meta: meta,
-                            child: Text(
+                            child: CustomText(
                               AppFormatters.rupiahRingkas(value),
-                              style: const TextStyle(
-                                fontSize: 10,
-                                color: Colors.grey,
-                              ),
+                              fontSize: 10,
+                              color: Colors.grey,
                             ),
                           );
                         },
@@ -93,12 +93,10 @@ class IncomeExpenseBarChart extends StatelessWidget {
                               value.toInt() == 0 ? 'Pemasukan' : 'Pengeluaran';
                           return SideTitleWidget(
                             meta: meta,
-                            child: Text(
+                            child: CustomText(
                               label,
-                              style: const TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
                             ),
                           );
                         },

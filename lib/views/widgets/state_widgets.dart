@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'custom_text.dart';
 
 class LoadingStateWidget extends StatelessWidget {
   final String message;
@@ -12,7 +13,7 @@ class LoadingStateWidget extends StatelessWidget {
         children: [
           const CircularProgressIndicator(),
           const SizedBox(height: 12),
-          Text(message),
+          CustomText(message),
         ],
       ),
     );
@@ -33,7 +34,11 @@ class EmptyStateWidget extends StatelessWidget {
           children: [
             const Icon(Icons.receipt_long, size: 64, color: Colors.grey),
             const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center, style: const TextStyle(color: Colors.grey)),
+            CustomText(
+              message,
+              textAlign: TextAlign.center,
+              color: Colors.grey,
+            ),
           ],
         ),
       ),
@@ -44,7 +49,11 @@ class EmptyStateWidget extends StatelessWidget {
 class ErrorStateWidget extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
-  const ErrorStateWidget({super.key, required this.message, required this.onRetry});
+  const ErrorStateWidget({
+    super.key,
+    required this.message,
+    required this.onRetry,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -56,9 +65,18 @@ class ErrorStateWidget extends StatelessWidget {
           children: [
             const Icon(Icons.wifi_off, size: 64, color: Colors.redAccent),
             const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
+            CustomText(
+              message,
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: 12),
-            ElevatedButton(onPressed: onRetry, child: const Text('Coba Lagi')),
+            ElevatedButton(
+              onPressed: onRetry,
+              child: const CustomText(
+                'Coba Lagi',
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ],
         ),
       ),

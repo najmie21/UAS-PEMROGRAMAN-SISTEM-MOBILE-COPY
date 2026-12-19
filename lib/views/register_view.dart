@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/auth_controller.dart';
+import 'widgets/custom_text.dart';
 
 class RegisterView extends GetView<AuthController> {
   RegisterView({super.key});
@@ -13,7 +14,13 @@ class RegisterView extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Daftar Akun')),
+      appBar: AppBar(
+        title: const CustomText(
+          'Daftar Akun',
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -23,13 +30,14 @@ class RegisterView extends GetView<AuthController> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const SizedBox(height: 16),
-                const Text(
+                const CustomText(
                   'Buat Akun Homely',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
-                const Text(
+                const CustomText(
                   'Mulai catat keuangan rumah tangga dengan rapi',
                   textAlign: TextAlign.center,
                 ),
@@ -97,7 +105,10 @@ class RegisterView extends GetView<AuthController> {
                               width: 20,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : const Text('Daftar'),
+                          : const CustomText(
+                              'Daftar',
+                              fontWeight: FontWeight.w600,
+                            ),
                     )),
                 const SizedBox(height: 12),
                 Obx(() => OutlinedButton.icon(
@@ -105,7 +116,10 @@ class RegisterView extends GetView<AuthController> {
                           ? null
                           : controller.loginWithGoogle,
                       icon: const Icon(Icons.g_mobiledata, size: 28),
-                      label: const Text('Daftar / Masuk dengan Google'),
+                      label: const CustomText(
+                        'Daftar / Masuk dengan Google',
+                        fontWeight: FontWeight.w600,
+                      ),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 12),
                       ),
@@ -113,7 +127,10 @@ class RegisterView extends GetView<AuthController> {
                 const SizedBox(height: 12),
                 TextButton(
                   onPressed: () => Get.back(),
-                  child: const Text('Sudah punya akun? Masuk di sini'),
+                  child: const CustomText(
+                    'Sudah punya akun? Masuk di sini',
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ],
             ),

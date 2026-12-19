@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/report_controller.dart';
 import '../utils/formatters.dart';
+import 'widgets/custom_text.dart';
 import 'widgets/state_widgets.dart';
 
 class ReportView extends GetView<ReportController> {
@@ -12,7 +13,11 @@ class ReportView extends GetView<ReportController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Laporan Bulanan'),
+        title: const CustomText(
+          'Laporan Bulanan',
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.download),
@@ -35,12 +40,10 @@ class ReportView extends GetView<ReportController> {
                   onPressed: () => controller.changeMonth(-1),
                   icon: const Icon(Icons.chevron_left),
                 ),
-                Text(
+                CustomText(
                   controller.monthLabel,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
                 ),
                 IconButton(
                   onPressed: () => controller.changeMonth(1),
@@ -83,20 +86,16 @@ class ReportView extends GetView<ReportController> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
+                CustomText(
                   title,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
                 ),
                 if (total > 0)
-                  Text(
+                  CustomText(
                     AppFormatters.rupiah(total),
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13,
-                    ),
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
                   ),
               ],
             ),
@@ -147,10 +146,10 @@ class ReportView extends GetView<ReportController> {
                       color: color,
                     ),
                   ),
-                  title: Text(entry.key),
-                  trailing: Text(
+                  title: CustomText(entry.key),
+                  trailing: CustomText(
                     AppFormatters.rupiah(entry.value),
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    fontWeight: FontWeight.bold,
                   ),
                 );
               }),

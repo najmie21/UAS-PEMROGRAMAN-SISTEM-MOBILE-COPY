@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../controllers/transaction_controller.dart';
 import '../models/transaction_model.dart';
 import '../utils/formatters.dart';
+import 'widgets/custom_text.dart';
 
 class TransactionFormView extends StatefulWidget {
   const TransactionFormView({super.key});
@@ -69,7 +70,11 @@ class _TransactionFormViewState extends State<TransactionFormView> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_editingTx == null ? 'Catat Transaksi' : 'Edit Transaksi'),
+        title: CustomText(
+          _editingTx == null ? 'Catat Transaksi' : 'Edit Transaksi',
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       body: Form(
         key: _formKey,
@@ -80,12 +85,12 @@ class _TransactionFormViewState extends State<TransactionFormView> {
               segments: const [
                 ButtonSegment(
                   value: 'expense',
-                  label: Text('Pengeluaran'),
+                  label: CustomText('Pengeluaran', fontWeight: FontWeight.w500),
                   icon: Icon(Icons.shopping_cart),
                 ),
                 ButtonSegment(
                   value: 'income',
-                  label: Text('Pemasukan'),
+                  label: CustomText('Pemasukan', fontWeight: FontWeight.w500),
                   icon: Icon(Icons.wallet),
                 ),
               ],
@@ -144,7 +149,7 @@ class _TransactionFormViewState extends State<TransactionFormView> {
                             color: AppFormatters.categoryColor(c),
                           ),
                           const SizedBox(width: 10),
-                          Text(c),
+                          CustomText(c),
                         ],
                       ),
                     ),
@@ -155,8 +160,8 @@ class _TransactionFormViewState extends State<TransactionFormView> {
             const SizedBox(height: 16),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Tanggal Transaksi'),
-              subtitle: Text(AppFormatters.tanggal(_selectedDate)),
+              title: const CustomText('Tanggal Transaksi'),
+              subtitle: CustomText(AppFormatters.tanggal(_selectedDate)),
               trailing: const Icon(Icons.calendar_today),
               onTap: () async {
                 final picked = await showDatePicker(
@@ -181,8 +186,10 @@ class _TransactionFormViewState extends State<TransactionFormView> {
             ElevatedButton.icon(
               onPressed: _submit,
               icon: const Icon(Icons.save),
-              label:
-                  Text(_editingTx == null ? 'Simpan Catatan' : 'Perbarui Catatan'),
+              label: CustomText(
+                _editingTx == null ? 'Simpan Catatan' : 'Perbarui Catatan',
+                fontWeight: FontWeight.w600,
+              ),
               style: ElevatedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),

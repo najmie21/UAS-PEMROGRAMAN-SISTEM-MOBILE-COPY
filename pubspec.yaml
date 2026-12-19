@@ -52,6 +52,7 @@ dependencies:
   google_sign_in: ^7.2.0
   firebase_ui_auth: ^4.0.0
   firebase_ui_oauth_google: ^3.0.0
+  google_fonts: ^9.0.0
 
 dev_dependencies:
   flutter_test:

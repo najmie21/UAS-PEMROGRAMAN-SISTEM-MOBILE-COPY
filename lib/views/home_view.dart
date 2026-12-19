@@ -5,6 +5,7 @@ import '../routes/app_routes.dart';
 import '../utils/app_theme.dart';
 import 'report_view.dart';
 import 'settings_view.dart';
+import 'widgets/custom_text.dart';
 import 'widgets/income_expense_bar_chart.dart';
 import 'widgets/state_widgets.dart';
 import 'widgets/summary_card.dart';
@@ -61,7 +62,11 @@ class _HomeViewState extends State<HomeView> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Homely'),
+        title: const CustomText(
+          'Homely',
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       body: Obx(() {
         if (controller.isLoading.value && controller.transactions.isEmpty) {
@@ -90,9 +95,10 @@ class _HomeViewState extends State<HomeView> {
                 expense: controller.totalExpense,
               ),
               const SizedBox(height: 20),
-              const Text(
+              const CustomText(
                 'Riwayat Transaksi',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
               ),
               const SizedBox(height: 10),
               if (controller.transactions.isEmpty)
@@ -129,7 +135,10 @@ class _HomeViewState extends State<HomeView> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Get.toNamed(AppRoutes.transactionForm),
         icon: const Icon(Icons.add),
-        label: const Text('Catat'),
+        label: const CustomText(
+          'Catat',
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }

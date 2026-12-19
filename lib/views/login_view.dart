@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../routes/app_routes.dart';
 import '../utils/app_theme.dart';
+import 'widgets/custom_text.dart';
 
 class LoginView extends StatelessWidget {
   const LoginView({super.key});
@@ -41,13 +42,11 @@ class LoginView extends StatelessWidget {
                 color: AppTheme.primary,
               ),
               SizedBox(height: 8),
-              Text(
+              CustomText(
                 'Homely',
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  color: AppTheme.primary,
-                ),
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.primary,
               ),
             ],
           ),
@@ -57,16 +56,16 @@ class LoginView extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 8.0),
           child: action == AuthAction.signIn
-              ? const Text('Selamat datang di Homely, silakan masuk!')
-              : const Text('Buat akun Homely untuk mulai mencatat keuangan.'),
+              ? const CustomText('Selamat datang di Homely, silakan masuk!')
+              : const CustomText('Buat akun Homely untuk mulai mencatat keuangan.'),
         );
       },
       footerBuilder: (context, action) {
         return const Padding(
           padding: EdgeInsets.only(top: 16),
-          child: Text(
+          child: CustomText(
             'Catat keuangan rumah tangga lebih mudah bersama Homely.',
-            style: TextStyle(color: Colors.grey),
+            color: Colors.grey,
             textAlign: TextAlign.center,
           ),
         );
