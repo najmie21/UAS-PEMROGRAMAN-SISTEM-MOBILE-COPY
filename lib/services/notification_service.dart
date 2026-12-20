@@ -1,6 +1,7 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
+import 'package:flutter/material.dart';
 
 class NotificationService {
   static final FlutterLocalNotificationsPlugin _plugin =
@@ -62,8 +63,10 @@ class NotificationService {
       scheduledDate: scheduled,
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
-          'daily_reminder_channel',
+          'daily_reminder_channel_V2',
           'Pengingat Harian',
+          color : Color(0xFFA5D6A7),
+          colorized: true,
           importance: Importance.high,
           priority: Priority.high,
         ),
