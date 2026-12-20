@@ -11,6 +11,8 @@ class SettingsController extends GetxController {
   String get _keyHour => 'reminder_hour_$_uid';
   String get _keyMinute => 'reminder_minute_$_uid';
 
+  static const Color _notifGreen = Color(0xFFA5D6A7);
+
   var isReminderActive = false.obs;
   var reminderTime = const TimeOfDay(hour: 20, minute: 0).obs;
 
@@ -26,6 +28,22 @@ class SettingsController extends GetxController {
     return '$h:$m';
   }
 
+  void _showNotif(String title, String message, {IconData icon = Icons.notifications_active_outlined}) {
+    Get.snackbar(
+      title,
+      message,
+      backgroundColor: _notifGreen,
+      colorText: Colors.black,
+      barBlur: 0,
+      overlayBlur: 0,
+      snackPosition: SnackPosition.TOP,
+      margin: const EdgeInsets.all(16),
+      borderRadius: 12,
+      duration: const Duration(seconds: 3),
+      icon: Icon(icon, color: Colors.black87),
+    );
+  }
+
   Future<void> _loadReminderSettings() async {
     final prefs = await SharedPreferences.getInstance();
     isReminderActive.value = prefs.getBool(_keyActive) ?? false;
@@ -33,7 +51,6 @@ class SettingsController extends GetxController {
     final minute = prefs.getInt(_keyMinute) ?? 0;
     reminderTime.value = TimeOfDay(hour: hour, minute: minute);
 
-    // Sinkronkan alarm sistem dengan pengaturan milik akun ini
     if (isReminderActive.value) {
       if (!(await NotificationService.hasPendingReminder())) {
         await NotificationService.scheduleDailyReminder(hour, minute);
@@ -54,13 +71,17 @@ class SettingsController extends GetxController {
         reminderTime.value.hour,
         reminderTime.value.minute,
       );
-      Get.snackbar(
+      _showNotif(
         'Pengingat Aktif',
         'Notifikasi harian diatur pukul ${_formatTime(reminderTime.value)}',
       );
     } else {
       await NotificationService.cancelReminder();
-      Get.snackbar('Pengingat Dimatikan', 'Notifikasi harian dinonaktifkan.');
+      _showNotif(
+        'Pengingat Dimatikan',
+        'Notifikasi harian dinonaktifkan.',
+        icon: Icons.notifications_off_outlined,
+      );
     }
   }
 
@@ -72,9 +93,10 @@ class SettingsController extends GetxController {
 
     if (isReminderActive.value) {
       await NotificationService.scheduleDailyReminder(newTime.hour, newTime.minute);
-      Get.snackbar(
+      _showNotif(
         'Jadwal Diperbarui',
         'Pengingat diatur pukul ${_formatTime(newTime)}',
+        icon: Icons.access_time,
       );
     }
   }
