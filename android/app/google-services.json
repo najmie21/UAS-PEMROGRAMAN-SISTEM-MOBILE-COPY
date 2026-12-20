@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "825469892788-ilp3hfommbsuqsqgt9one424jfd5u7r5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.dompet_ku",
+            "certificate_hash": "b636b1f2a24dc19e8b3605699758ec7eb029c7d6"
+          }
+        },
+        {
           "client_id": "825469892788-kvo4t4jv0q1g3n3ivk9l4i4j855osbt1.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
