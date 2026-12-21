@@ -40,10 +40,15 @@ class ReportView extends GetView<ReportController> {
                   onPressed: () => controller.changeMonth(-1),
                   icon: const Icon(Icons.chevron_left),
                 ),
-                CustomText(
-                  controller.monthLabel,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+                Expanded(
+                  child: CustomText(
+                    controller.monthLabel,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 IconButton(
                   onPressed: () => controller.changeMonth(1),
@@ -83,21 +88,27 @@ class ReportView extends GetView<ReportController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                CustomText(
-                  title,
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                ),
-                if (total > 0)
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
+                children: [
                   CustomText(
-                    AppFormatters.rupiah(total),
-                    fontSize: 13,
+                    title,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
-              ],
+                  if (total > 0)
+                    CustomText(
+                      AppFormatters.rupiah(total),
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                    ),
+                ],
+              ),
             ),
             const SizedBox(height: 12),
             if (entries.isEmpty)
@@ -146,9 +157,15 @@ class ReportView extends GetView<ReportController> {
                       color: color,
                     ),
                   ),
-                  title: CustomText(entry.key),
+                  title: CustomText(
+                    entry.key,
+                    fontSize: 13,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   trailing: CustomText(
                     AppFormatters.rupiah(entry.value),
+                    fontSize: 13,
                     fontWeight: FontWeight.bold,
                   ),
                 );
