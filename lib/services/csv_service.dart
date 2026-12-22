@@ -21,7 +21,7 @@ class CsvService {
 
     final csvData = const ListToCsvConverter().convert(rows);
     final dir = await getTemporaryDirectory();
-    final file = File('${dir.path}/Laporan_Homely_$monthLabel.csv');;
+    final file = File('${dir.path}/Laporan_Homely_$monthLabel.csv');
     await file.writeAsString(csvData);
 
     await SharePlus.instance.share(

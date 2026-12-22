@@ -28,7 +28,7 @@ class CustomText extends StatelessWidget {
       textAlign: textAlign,
       maxLines: maxLines,
       overflow: overflow,
-      style: GoogleFonts.montserrat(
+      style: GoogleFonts.dmSans(
         fontSize: fontSize,
         fontWeight: fontWeight,
         color: color,

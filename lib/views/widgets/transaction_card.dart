@@ -7,49 +7,86 @@ import 'custom_text.dart';
 class TransactionCard extends StatelessWidget {
   final TransactionModel tx;
   final VoidCallback onTap;
-  final VoidCallback onDelete;
 
   const TransactionCard({
     super.key,
     required this.tx,
     required this.onTap,
-    required this.onDelete,
   });
 
   @override
   Widget build(BuildContext context) {
     final isIncome = tx.type == 'income';
     final catColor = AppFormatters.categoryColor(tx.category);
+    final amountText =
+        AppFormatters.rupiah(tx.amount).replaceAll(RegExp(r'\s+'), '');
 
-    return Card(
+    return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      child: ListTile(
-        onTap: onTap,
-        leading: CircleAvatar(
-          backgroundColor: catColor.withValues(alpha: 0.15),
-          child: Icon(
-            AppFormatters.categoryIcon(tx.category),
-            color: catColor,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFE6ECEA)),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: catColor.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    AppFormatters.categoryIcon(tx.category),
+                    color: catColor,
+                    size: 22,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      CustomText(
+                        tx.title,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF1F2937),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 3),
+                      CustomText(
+                        '${tx.category} • ${AppFormatters.tanggal(tx.date)}',
+                        fontSize: 11.5,
+                        color: Colors.grey.shade600,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 10),
+                CustomText(
+                  '${isIncome ? '+' : '-'}$amountText',
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.bold,
+                  color: isIncome ? AppTheme.income : AppTheme.expense,
+                  maxLines: 1,
+                ),
+              ],
+            ),
           ),
-        ),
-        title: CustomText(
-          tx.title,
-          fontWeight: FontWeight.w600,
-        ),
-        subtitle: CustomText('${tx.category} • ${AppFormatters.tanggal(tx.date)}'),
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CustomText(
-              '${isIncome ? '+' : '-'} ${AppFormatters.rupiah(tx.amount)}',
-              color: isIncome ? AppTheme.income : AppTheme.expense,
-              fontWeight: FontWeight.bold,
-            ),
-            IconButton(
-              icon: const Icon(Icons.delete_outline, size: 20, color: Colors.grey),
-              onPressed: onDelete,
-            ),
-          ],
         ),
       ),
     );

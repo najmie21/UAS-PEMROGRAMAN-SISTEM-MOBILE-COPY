@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/transaction_controller.dart';
 import '../models/transaction_model.dart';
+import '../utils/app_theme.dart';
 import '../utils/formatters.dart';
 import 'widgets/custom_text.dart';
 
@@ -40,6 +41,14 @@ class _TransactionFormViewState extends State<TransactionFormView> {
     }
   }
 
+  @override
+  void dispose() {
+    _titleC.dispose();
+    _amountC.dispose();
+    _noteC.dispose();
+    super.dispose();
+  }
+
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
 
@@ -56,6 +65,28 @@ class _TransactionFormViewState extends State<TransactionFormView> {
     );
 
     _txController.saveTransaction(tx);
+  }
+
+  void _confirmDelete() {
+    final tx = _editingTx;
+    if (tx == null) return;
+
+    Get.defaultDialog(
+      title: 'Hapus Catatan?',
+      titleStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+      middleText: 'Yakin ingin menghapus "${tx.title}"?',
+      textConfirm: 'Hapus',
+      textCancel: 'Batal',
+      confirmTextColor: Colors.white,
+      buttonColor: AppTheme.expense,
+      cancelTextColor: Colors.grey.shade700,
+      onConfirm: () {
+        final txId = tx.id;
+        Get.back(); // Tutup dialog konfirmasi
+        Get.back(); // Tutup halaman edit
+        _txController.deleteTransaction(txId);
+      },
+    );
   }
 
   @override
@@ -75,6 +106,14 @@ class _TransactionFormViewState extends State<TransactionFormView> {
           fontSize: 20,
           fontWeight: FontWeight.w600,
         ),
+        actions: [
+          if (_editingTx != null)
+            IconButton(
+              icon: const Icon(Icons.delete_outline),
+              tooltip: 'Hapus Catatan',
+              onPressed: _confirmDelete,
+            ),
+        ],
       ),
       body: Form(
         key: _formKey,
@@ -110,8 +149,9 @@ class _TransactionFormViewState extends State<TransactionFormView> {
                 labelText: 'Nama Transaksi (misal: Belanja Sayur)',
                 border: OutlineInputBorder(),
               ),
-              validator: (v) =>
-                  (v == null || v.trim().length < 3) ? 'Minimal 3 karakter' : null,
+              validator: (v) => (v == null || v.trim().length < 3)
+                  ? 'Minimal 3 karakter'
+                  : null,
             ),
             const SizedBox(height: 16),
             TextFormField(
