@@ -1,7 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<!-- Izin menampilkan notifikasi (wajib mulai Android 13 / API 33 ke atas) -->
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<!-- Izin menjadwalkan alarm tepat waktu untuk pengingat harian (wajib Android 12+) -->
 <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+<!-- Izin menerima sinyal saat HP selesai restart agar jadwal pengingat tidak hilang -->
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- android:label diubah menjadi "Homely" agar nama aplikasi yang tampil di launcher HP adalah Homely -->
     <application
         android:label="Homely"
         android:name="${applicationName}"
@@ -28,9 +32,11 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- Receiver untuk menangkap waktu alarm dari flutter_local_notifications lalu memunculkan notifikasi -->
         <receiver
             android:exported="false"
             android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <!-- Receiver agar jadwal notifikasi harian otomatis dipasang ulang setelah HP restart atau aplikasi di-update -->
         <receiver
             android:exported="false"
             android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">

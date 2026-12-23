@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
+    // Plugin Google Services agar Android bisa membaca file android/app/google-services.json (Firebase & Google Sign-In)
     id("com.google.gms.google-services")
     // END: FlutterFire Configuration
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -9,11 +10,14 @@ plugins {
 
 android {
     namespace = "com.example.dompet_ku"
+    // compileSdk 37 dipakai agar kompatibel dengan versi terbaru plugin Android (seperti flutter_local_notifications)
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // Wajib diaktifkan untuk flutter_local_notifications agar fitur Java 8+ (jadwal/tanggal) berjalan di Android versi lama
         isCoreLibraryDesugaringEnabled = true
+        // Versi Java 17 menyesuaikan standar Gradle/AGP terbaru yang dipakai proyek ini
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -23,6 +27,7 @@ android {
         applicationId = "com.example.dompet_ku"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
+        // Versi minimal & target SDK Android mengikuti standar Flutter SDK (minimal Android yang didukung Firebase & plugin)
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
@@ -52,5 +57,6 @@ flutter {
     source = "../.."
 }
 dependencies {
+    // Library pendukung desugaring yang wajib ada saat isCoreLibraryDesugaringEnabled = true (untuk notifikasi lokal terjadwal)
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
